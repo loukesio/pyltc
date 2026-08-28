@@ -197,3 +197,27 @@ def test_info():
     rows = info()
     assert len(rows) == 32
     assert info("minou")["bio"] == "Minou was Picasso's favorite cat"
+
+
+# ------------------------------------------------------- cmap registration
+
+def test_palettes_registered_in_matplotlib():
+    for name in palettes:
+        cmap = plt.get_cmap(f"ltc.{name}")
+        assert cmap.N == 256
+
+
+def test_registered_reversed_cmap():
+    import matplotlib.colors as mcolors
+
+    fwd = plt.get_cmap("ltc.maya")
+    rev = plt.get_cmap("ltc.maya_r")
+    assert mcolors.to_hex(fwd(0.0)) == mcolors.to_hex(rev(1.0))
+    assert mcolors.to_hex(fwd(0.0)).lower() == "#3d5a80"
+
+
+def test_reimport_does_not_raise():
+    from pyltc import register_matplotlib_cmaps
+
+    register_matplotlib_cmaps()
+    register_matplotlib_cmaps()

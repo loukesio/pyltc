@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyltc"
-version = "0.1.0"
+version = "0.2.0"
 description = "Artistic and nature-inspired color palettes, each with its own backstory. Python port of the R package ltc."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -13,7 +13,7 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-    "matplotlib>=3.5",
+    "matplotlib>=3.6",
 ]
 keywords = ["color", "colour", "palettes", "matplotlib", "seaborn", "visualization"]
 classifiers = [
@@ -31,6 +31,7 @@ Issues = "https://github.com/loukesio/pyltc/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+docs = ["mkdocs-material>=9", "mkdocstrings[python]>=0.24"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pyltc"]

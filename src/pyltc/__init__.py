@@ -11,10 +11,15 @@ Python port of the R package ltc (https://github.com/loukesio/ltc-color-palettes
 """
 
 from ._data import PALETTES as _PALETTES
+from ._register import register_matplotlib_cmaps
 from .palette import Palette, ltc
 from .viz import show_all
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
+
+# after `import pyltc`, every palette is available by name as "ltc.<name>"
+# (and "ltc.<name>_r") anywhere matplotlib accepts a cmap
+register_matplotlib_cmaps()
 
 #: name -> list of hex colors, for quick browsing
 palettes = {name: list(colors) for name, (colors, _) in _PALETTES.items()}
