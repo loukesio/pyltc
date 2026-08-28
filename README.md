@@ -1,56 +1,52 @@
+<div align="center">
+
+# pyltc
+
+</div>
+
+<img src="ReadMEFigures/new_logo_ltc.png" alt="ltc logo" align="right" width="160px"/>
+
+A collection of **32** artistic and nature-inspired color palettes for Python — each with its own backstory, all **one line of code** away.
+
+- Browse every palette in the [**interactive palette explorer**](https://loukesio.github.io/ltc-color-palettes/palette-explorer.html) — switch palettes, darken or brighten them, and check how they hold up under colour-vision deficiency.
+- Read the stories behind the colors on the [ltc website](https://loukesio.github.io/ltc-color-palettes/).
+
 [![Tests](https://github.com/loukesio/pyltc/actions/workflows/tests.yml/badge.svg)](https://github.com/loukesio/pyltc/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/pyltc.svg)](https://pypi.org/project/pyltc/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-Python port of the R package [`ltc`](https://github.com/loukesio/ltc-color-palettes) —
-a collection of artistic and nature-inspired color palettes, each with its own
-backstory.
+![](ReadMEFigures/pyltc.gif)
 
-📖 **Palette stories & interactive explorer:** <https://loukesio.github.io/ltc-color-palettes/>
+> This package is the official Python port of the R package [ltc](https://github.com/loukesio/ltc-color-palettes). The palettes draw inspiration from the drawings and life of Pablo Picasso, from nature, and from Booker Prize novels.
 
-## Install package
-Install the package using the following commands <img align="right" src="ReadMEFigures/new_logo_ltc.png" width=400>
+<br>
+
+## Installation
+
+With pip:
 
 ```bash
-# Install the released version from PyPI
 pip install pyltc
+```
 
-# Or, if you want the latest development version from GitHub:
+Or the latest development version from GitHub:
+
+```bash
 pip install git+https://github.com/loukesio/pyltc.git
 ```
 
+<br>
+
+## Quick start
+
+`pyltc` primarily offers 1 function:
+
+- `ltc("palette_name")`: loads a `Palette` — a list of hex colors that also knows its story, prints colored swatches in the terminal and in Jupyter, converts itself to a matplotlib colormap, and adjusts itself with chainable methods.
+
 ```python
-# and load it
 from pyltc import ltc
-```
 
-<img src="ReadMEFigures/all_palettes.png" width=800>
-
-## How can I use the `pyltc` package?
-
-### Show all palettes
-
-```python
-import pyltc
-
-list(pyltc.palettes)
-#> ['paloma', 'maya', 'dora', 'ploen', 'olga', 'mterese', 'gaby',
-#>  'franscoise', 'fernande', 'sylvie', 'expevo', 'minou', 'kiss', 'hat',
-#>  'reading', 'alger', 'trio1', 'trio2', 'trio3', 'trio4', 'heatmap0',
-#>  'pantone23', 'remains', 'midnight', 'lincoln', 'luminaries', 'seafarer',
-#>  'shuggie', 'heatmap1', 'heatmap2', 'heatmap3', 'casa_natal']
-
-pyltc.show_all()   # the overview figure above
-```
-
-### Choose the palette you like and print it
-- choose it using the `ltc` command. What you get back is a `Palette`: it prints
-  its colors in the terminal (and shows swatches in Jupyter), and it behaves
-  like a plain list of hex codes.
-
-```python
-alger = ltc("alger")
-alger
+ltc("alger")
 #> alger
 #> ██  #000000
 #> ██  #1A5B5B
@@ -59,117 +55,149 @@ alger
 #> ██  #D1422F
 ```
 
-- plot it with its backstory:
+#### Categorical palette _for matplotlib/seaborn_
 
-```python
-alger.plot()
-```
-<img src="ReadMEFigures/alger.png" width=450>
-
-- you can also print the palette you have chosen in a bird-shape, in here we
-  are using `pantone23`
-
-```python
-ltc("pantone23").bird()
-```
-<img src="ReadMEFigures/pantone_bird.png" width=350>
-
-### Use a palette directly in matplotlib or seaborn
-
-A `Palette` is a sequence of hex colors, and `to_cmap()` turns it into a real
-matplotlib colormap — so it drops into matplotlib, seaborn, pandas, plotly,
-anywhere colors are accepted:
+A `Palette` is a plain sequence of hex colors, so it goes wherever a list of colors goes — `color=` in matplotlib, `palette=` in seaborn:
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+import numpy as np
 from pyltc import ltc
 
-# discrete: pass the palette wherever a list of colors goes
-pal = ltc("maya")
-plt.bar(["a", "b", "c", "d", "e"], values, color=pal)
-sns.boxplot(df, x="cyl", y="mpg", hue="cyl", palette=list(pal))
+rng = np.random.default_rng(7)
+fig, ax = plt.subplots()
+labels = ["Africa", "Americas", "East Asia", "Europe", "Oceania", "South Asia"]
+for color, label, mx, my in zip(ltc("expevo"), labels,
+                                [1.8, 3.6, 3.0, 4.4, 4.0, 2.4],
+                                [58, 71, 73, 79, 81, 66]):
+    k = rng.integers(18, 32)
+    ax.scatter(rng.normal(mx, 0.45, k), rng.normal(my, 2.6, k),
+               s=rng.lognormal(3.4, 0.75, k), color=color,
+               alpha=0.75, edgecolor="white", label=label)
+ax.set_xlabel("income (log GDP per capita)")
+ax.set_ylabel("life expectancy")
+ax.legend()
+```
 
-# continuous: a smooth colormap for heatmaps and hexbins
-plt.hexbin(x, y, cmap=ltc("heatmap0").to_cmap())
+<img src="ReadMEFigures/bubble_chart.png" width=560>
 
-# categorical colormap / reversed palette
-ltc("alger").to_cmap(continuous=False)
-ltc("alger").reverse()
+#### Continuous colormap _for matplotlib/seaborn_
+
+`to_cmap()` returns a genuine matplotlib colormap:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from pyltc import ltc
+
+u = np.linspace(-3, 3, 300)
+X, Y = np.meshgrid(u, u)
+Z = (1 - X / 2 + X**5 + Y**3) * np.exp(-X**2 - Y**2)
+
+plt.imshow(Z, cmap=ltc("heatmap0").to_cmap(), origin="lower")
+plt.colorbar()
+```
+
+<img src="ReadMEFigures/smooth_heatmap.png" width=460>
+
+#### Every palette has a story
+
+```python
+ltc("minou").plot()   # swatches + backstory
+ltc("pantone23").bird()   # or as the ltc bird 🐦
+
+import pyltc
+pyltc.info("minou")
+#> {'palette_name': 'minou', 'bio': "Minou was Picasso's favorite cat", 'n_colors': 6}
 ```
 
 <p float="left">
-  <img src="ReadMEFigures/hexbin_plot.png" width=380>
-  <img src="ReadMEFigures/stacked_bars.png" width=420>
+  <img src="ReadMEFigures/alger.png" width=54%>
+  <img src="ReadMEFigures/pantone_bird.png" width=31%>
 </p>
 
-If you need more colors than a palette holds, interpolate it:
+<br>
 
-```python
-ltc("remains", n=10, kind="continuous")   # 10 colors along the ramp
-ltc("maya").interpolate(8)                # same thing, method form
-```
+## All the palettes
 
-### Adjust a palette — darken, brighten, or desaturate
+`pyltc.show_all()` draws the whole collection; `pyltc.palettes` is a plain dict of name → hex colors. Try them interactively in the [palette explorer](https://loukesio.github.io/ltc-color-palettes/palette-explorer.html).
 
-Every palette can be tuned without leaving the package, and every adjustment
-returns a new `Palette`, so they chain:
+<img src="ReadMEFigures/all_palettes.png" width=800>
+
+<br>
+
+## Customize a palette
+
+Every adjustment is perceptual (CIE LCh) and returns a **new** `Palette`, so calls chain and nothing mutates:
 
 ```python
 maya = ltc("maya")
 
-maya.darken(30)          # darker
-maya.lighten(30)         # lighter
-maya.desaturate(0.6)     # muted
+maya.darken(30)                    # darker
+maya.lighten(30)                   # lighter
+maya.desaturate(0.6)               # muted
+maya.reverse()                     # reversed order
+maya.interpolate(12)               # 12 colors along the ramp
 
-# tune individual colours (0-based indices), or give each its own amount
-maya.darken(25, which=[0, 3])
-maya.adjust([-40, -20, 0, 20, 40])
+maya.darken(25, which=[0, 3])      # tune individual colors (0-based)
+maya.adjust([-40, -20, 0, 20, 40]) # or give each its own amount
 
-# and combine them
-maya.darken(20).desaturate(0.3).plot()
+maya.darken(20).desaturate(0.3).to_cmap()   # chain, then use anywhere
 ```
 
 <img src="ReadMEFigures/adjust_showcase.png" width=650>
 
-### Check colour-vision accessibility
+<br>
 
-`plot_cvd()` simulates how a palette looks to viewers with the three main types
-of colour-vision deficiency, so you can check that the colours stay distinct:
+## Check colour-vision accessibility
+
+`plot_cvd()` simulates how a palette looks to viewers with the three main types of colour-vision deficiency (Machado et al. 2009), so you can check that your groups stay distinguishable:
 
 ```python
-ltc("maya").plot_cvd()                    # normal + deuteranopia / protanopia / tritanopia
-ltc("expevo").plot_cvd(severity=0.6)      # milder simulation
-
-ltc("maya").cvd("deutan")                 # or get the simulated colors themselves
+ltc("maya").plot_cvd()                 # normal + deuteranopia / protanopia / tritanopia
+ltc("expevo").plot_cvd(severity=0.6)   # milder simulation
+ltc("maya").cvd("deutan")              # or get the simulated colors themselves
 ```
 
 <img src="ReadMEFigures/cvd_showcase.png" width=650>
 
-### The story behind a palette
+<br>
 
-```python
-pyltc.info("minou")
-#> {'palette_name': 'minou', 'bio': "Minou was Picasso's favorite cat", 'n_colors': 6}
+## Features
 
-pyltc.info()   # all of them
-```
+- 32 hand-crafted palettes, each with a backstory — art, nature, and Booker Prize novels
+- One import, one function: `ltc("name")` works everywhere matplotlib, seaborn, pandas, or plotly accept colors
+- Real matplotlib colormaps, discrete or continuous, via `to_cmap()`
+- Chainable perceptual adjustments: `darken`, `lighten`, `desaturate`, `adjust`, `reverse`, `interpolate`
+- Colour-vision-deficiency simulation and preview
+- Colored swatch display in the terminal and in Jupyter notebooks
 
-## Contributions
+<br>
 
-The `pyltc` package is developed and maintained by Loukas Theodosiou
-(theodosiou@evolbio.mpg.de). It is a faithful port of the R package
-[`ltc`](https://github.com/loukesio/ltc-color-palettes), whose palettes draw
-inspiration from the drawings and life of Pablo Picasso, from nature, and from
-Booker Prize novels. The object-oriented design takes cues from
-[pypalettes](https://github.com/y-sunflower/pypalettes).
+## Charts made with `pyltc`
+
+_All of these are generated by [`scripts/make_figures.py`](scripts/make_figures.py) — click through for the code._
+
+<p float="left">
+  <a href="scripts/make_figures.py"><img src="ReadMEFigures/streamgraph.png" width=54% alt="streamgraph with the reading palette"></a>
+  <a href="scripts/make_figures.py"><img src="ReadMEFigures/circular_barplot.png" width=39% alt="circular barplot with the hat palette"></a>
+  <br>
+  <a href="scripts/make_figures.py"><img src="ReadMEFigures/hexbin_plot.png" width=44% alt="hexbin with the heatmap0 colormap"></a>
+  <a href="scripts/make_figures.py"><img src="ReadMEFigures/stacked_bars.png" width=49% alt="stacked bars with the alger palette"></a>
+</p>
+
+<br>
+
+## Acknowledgements
+
+`pyltc` is developed and maintained by [Loukas Theodosiou](https://github.com/loukesio) (theodosiou@evolbio.mpg.de). It is a faithful port of the R package [ltc](https://github.com/loukesio/ltc-color-palettes), and its object-oriented design takes cues from [pypalettes](https://github.com/y-sunflower/pypalettes). The CVD simulation uses the matrices of [Machado, Oliveira & Fernandes (2009)](https://doi.org/10.1109/TVCG.2009.113), and the perceptual adjustments mirror the R [colorspace](https://colorspace.r-forge.r-project.org/) package.
+
+<br>
 
 ## Roadmap
 
 - [x] All 32 ltc palettes with their backstories
 - [x] `Palette` class: sequence behavior, terminal + Jupyter swatch display
-- [x] Perceptual adjustments (`darken`, `lighten`, `desaturate`, `adjust`)
-- [x] Colour-vision-deficiency simulation and preview
-- [x] matplotlib colormaps (`to_cmap`), swatch / bird / CVD plots
+- [x] Perceptual adjustments and colour-vision-deficiency tools
 - [ ] Publish on PyPI
-- [ ] Documentation website
+- [ ] Python snippets in the interactive palette explorer
