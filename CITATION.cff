@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use pyltc in your work, please cite it as below."
+title: "pyltc: artistic and nature-inspired color palettes for Python"
+type: software
+authors:
+  - family-names: Theodosiou
+    given-names: Loukas
+    orcid: "https://orcid.org/0000-0001-6418-4652"
+    email: theodosiou@evolbio.mpg.de
+version: 0.3.0
+date-released: "2026-08-28"
+license: MIT
+repository-code: "https://github.com/loukesio/pyltc"
+url: "https://loukesio.github.io/pyltc/"
+keywords:
+  - color palettes
+  - data visualization
+  - matplotlib
+  - accessibility
+  - color vision deficiency
+references:
+  - type: software
+    title: "ltc: Collection of Artistic and Nature-Inspired Color Palettes"
+    authors:
+      - family-names: Theodosiou
+        given-names: Loukas
+    repository-code: "https://github.com/loukesio/ltc-color-palettes"

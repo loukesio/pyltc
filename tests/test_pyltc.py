@@ -221,3 +221,75 @@ def test_reimport_does_not_raise():
 
     register_matplotlib_cmaps()
     register_matplotlib_cmaps()
+
+
+# ----------------------------------------------------------- accessibility
+
+def test_delta_e_basics():
+    from pyltc._colorops import delta_e
+
+    assert delta_e("#FF0000", "#FF0000") == 0
+    assert delta_e("#000000", "#FFFFFF") == pytest.approx(100.0)
+    assert delta_e("#FF0000", "#0000FF") == pytest.approx(
+        delta_e("#0000FF", "#FF0000"))
+
+
+def test_accessibility_scores_shape():
+    scores = ltc("maya").accessibility()
+    assert set(scores["min_delta_e"]) == {"normal", "deutan", "protan", "tritan"}
+    assert all(v > 0 for v in scores["min_delta_e"].values())
+    assert isinstance(scores["cvd_safe"], bool)
+    assert isinstance(scores["grayscale_safe"], bool)
+
+
+def test_accessibility_okabe_ito_trio_is_cvd_safe():
+    # trio3 is drawn from the Okabe-Ito colorblind-safe palette
+    assert ltc("trio3").accessibility()["cvd_safe"]
+
+
+def test_accessibility_report_covers_all_palettes():
+    from pyltc import accessibility_report
+
+    report = accessibility_report()
+    assert len(report) == 32
+    assert {"palette_name", "n_colors", "min_delta_e", "cvd_safe"} <= set(report[0])
+
+
+def test_accessibility_needs_two_colors():
+    with pytest.raises(ValueError):
+        Palette(["#000000"]).accessibility()
+
+
+# ----------------------------------------------------------------- exports
+
+def test_to_css():
+    css = ltc("maya").to_css()
+    assert "--ltc-maya-1: #3d5a80;" in css
+    assert css.startswith(":root {")
+
+
+def test_to_json_roundtrip():
+    import json
+
+    data = json.loads(ltc("minou").to_json())
+    assert data["name"] == "minou"
+    assert data["colors"][0] == "#00798C"
+    assert "cat" in data["story"]
+
+
+def test_to_gpl():
+    gpl = ltc("alger").to_gpl()
+    assert gpl.startswith("GIMP Palette\nName: ltc-alger")
+    assert "  0   0   0\t#000000" in gpl
+
+
+def test_to_ase_structure():
+    import struct
+
+    ase = ltc("maya").to_ase()
+    assert ase[:4] == b"ASEF"
+    major, minor, count = struct.unpack(">HHI", ase[4:12])
+    assert (major, minor) == (1, 0)
+    assert count == 5
+    # first block is a color entry
+    assert struct.unpack(">H", ase[12:14])[0] == 0x0001

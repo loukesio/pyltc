@@ -12,10 +12,11 @@ Python port of the R package ltc (https://github.com/loukesio/ltc-color-palettes
 
 from ._data import PALETTES as _PALETTES
 from ._register import register_matplotlib_cmaps
+from .accessibility import accessibility_report
 from .palette import Palette, ltc
 from .viz import show_all
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 # after `import pyltc`, every palette is available by name as "ltc.<name>"
 # (and "ltc.<name>_r") anywhere matplotlib accepts a cmap
@@ -39,4 +40,5 @@ def info(name=None):
     ]
 
 
-__all__ = ["ltc", "Palette", "palettes", "info", "show_all", "__version__"]
+__all__ = ["ltc", "Palette", "palettes", "info", "show_all",
+           "accessibility_report", "register_matplotlib_cmaps", "__version__"]

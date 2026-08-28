@@ -188,6 +188,39 @@ class Palette(Sequence):
             return LinearSegmentedColormap.from_list(self.name, colors, N=n)
         return ListedColormap(colors, name=self.name)
 
+    # -- accessibility -----------------------------------------------------
+
+    def accessibility(self):
+        """Accessibility scores: minimum pairwise color difference (CIE76
+        delta E) under normal vision and each color vision deficiency,
+        plus grayscale lightness separation. See pyltc.accessibility for
+        the thresholds behind the `cvd_safe` and `grayscale_safe` flags."""
+        from .accessibility import score_colors
+        return score_colors(self._colors)
+
+    # -- exports -----------------------------------------------------------
+
+    def to_css(self):
+        """The palette as CSS custom properties (--ltc-<name>-<i>)."""
+        from . import export
+        return export.to_css(self.name, self._colors)
+
+    def to_json(self):
+        """The palette as a JSON document (name, story, colors)."""
+        from . import export
+        return export.to_json(self.name, self._colors, self.story)
+
+    def to_gpl(self):
+        """The palette as a GIMP/Inkscape/Krita palette (.gpl) string."""
+        from . import export
+        return export.to_gpl(self.name, self._colors)
+
+    def to_ase(self):
+        """The palette as Adobe Swatch Exchange (.ase) bytes, for
+        Photoshop, Illustrator, and InDesign."""
+        from . import export
+        return export.to_ase(self._colors)
+
     # -- plots -------------------------------------------------------------
 
     def plot(self, labels=True, ax=None):

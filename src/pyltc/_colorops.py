@@ -175,3 +175,21 @@ def relative_luminance(hex_color):
     """WCAG-ish luminance in 0..255, used to pick readable label colors."""
     r, g, b = hex_to_rgb(hex_color)
     return (0.299 * r + 0.587 * g + 0.114 * b) * 255
+
+
+# ------------------------------------------------------------ color distance
+
+def delta_e(hex1, hex2):
+    """CIE76 color difference (Euclidean distance in CIELAB).
+
+    Rough perceptual anchors: < 2 imperceptible side by side, ~10 clearly
+    distinguishable patches, > 20 obviously different colors.
+    """
+    lab1 = _xyz_to_lab(_rgb_to_xyz(hex_to_rgb(hex1)))
+    lab2 = _xyz_to_lab(_rgb_to_xyz(hex_to_rgb(hex2)))
+    return math.dist(lab1, lab2)
+
+
+def lightness(hex_color):
+    """CIELAB lightness L* in [0, 100]."""
+    return _xyz_to_lab(_rgb_to_xyz(hex_to_rgb(hex_color)))[0]

@@ -27,3 +27,15 @@ ltc("maya").cvd("protan", 0.5)       # protanopia, half severity
 ## How the simulation works
 
 The simulation uses the physiologically-based matrices of [Machado, Oliveira & Fernandes (2009)](https://doi.org/10.1109/TVCG.2009.113), applied in linear RGB — the same model used by the R [colorspace](https://colorspace.r-forge.r-project.org/) package. Severities below 1 interpolate toward normal vision.
+
+## Scores for every palette
+
+The [accessibility report](accessibility-report.md) tabulates, for all 32 palettes, the minimum pairwise &Delta;E under each vision type plus CVD-safe and grayscale-safe flags — computed directly from the package data. Get the same numbers in code:
+
+```python
+from pyltc import ltc
+
+ltc("trio3").accessibility()
+#> {'min_delta_e': {'normal': 59.5, 'deutan': 48.8, 'protan': 51.5, 'tritan': 16.2},
+#>  'cvd_safe': True, 'min_delta_l': 0.8, 'grayscale_safe': False}
+```

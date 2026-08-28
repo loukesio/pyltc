@@ -29,6 +29,7 @@ nav:
   - Getting started: getting-started.md
   - The palettes: palettes.md
   - Accessibility: accessibility.md
+  - Accessibility report: accessibility-report.md
   - API reference: api.md
 
 plugins:
