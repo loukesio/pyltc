@@ -1,0 +1,1443 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Artistic and nature-inspired color palettes for Python, each with a backstory.">
+      
+      
+      
+        <link rel="canonical" href="https://loukesio.github.io/pyltc/palettes/">
+      
+      
+        <link rel="prev" href="../getting-started/">
+      
+      
+        <link rel="next" href="../accessibility/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>The palettes - pyltc</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-palettes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="pyltc" class="md-header__button md-logo" aria-label="pyltc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pyltc
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The palettes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/loukesio/pyltc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    loukesio/pyltc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="pyltc" class="md-nav__button md-logo" aria-label="pyltc" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    pyltc
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/loukesio/pyltc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    loukesio/pyltc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The palettes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The palettes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paloma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        paloma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dora
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ploen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ploen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#olga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        olga
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mterese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mterese
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gaby
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#franscoise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        franscoise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fernande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fernande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sylvie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sylvie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expevo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expevo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        minou
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kiss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pantone23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pantone23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remains
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#midnight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        midnight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lincoln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lincoln
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luminaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        luminaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seafarer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        seafarer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shuggie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shuggie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casa_natal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        casa_natal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accessibility-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paloma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        paloma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dora
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ploen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ploen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#olga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        olga
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mterese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mterese
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gaby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gaby
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#franscoise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        franscoise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fernande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fernande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sylvie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sylvie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expevo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expevo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        minou
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kiss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        alger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trio4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trio4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pantone23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pantone23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remains
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#midnight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        midnight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lincoln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lincoln
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#luminaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        luminaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seafarer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        seafarer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shuggie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shuggie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heatmap3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        heatmap3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casa_natal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        casa_natal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-palettes">The palettes</h1>
+<!-- Generated by scripts/gen_palettes_page.py - edit that script, not this file. -->
+
+<p>All 32 palettes, with the story behind each. Load any of them with <code>ltc("name")</code>, or use them as matplotlib colormaps: <code>cmap="ltc.name"</code>. Try them interactively in the <a href="https://loukesio.github.io/ltc-color-palettes/palette-explorer.html">palette explorer</a>.</p>
+<h2 id="paloma">paloma</h2>
+<p><em>Daughter of Francoise Gilot and Pablo Picasso</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#83AF9B;border-radius:4px;margin-right:2px" title="#83AF9B"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C8C8A9;border-radius:4px;margin-right:2px" title="#C8C8A9"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f8da8a;border-radius:4px;margin-right:2px" title="#f8da8a"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f7bf95;border-radius:4px;margin-right:2px" title="#f7bf95"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#fe8ca1;border-radius:4px;margin-right:2px" title="#fe8ca1"></span></p>
+
+<p><code>#83AF9B</code> <code>#C8C8A9</code> <code>#f8da8a</code> <code>#f7bf95</code> <code>#fe8ca1</code></p>
+<h2 id="maya">maya</h2>
+<p><em>Daughter of Marie-Therese Walter and Pablo Ruiz Picasso</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#3d5a80;border-radius:4px;margin-right:2px" title="#3d5a80"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#98c1d9;border-radius:4px;margin-right:2px" title="#98c1d9"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#e0fbfc;border-radius:4px;margin-right:2px" title="#e0fbfc"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#ee6c4d;border-radius:4px;margin-right:2px" title="#ee6c4d"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#293241;border-radius:4px;margin-right:2px" title="#293241"></span></p>
+
+<p><code>#3d5a80</code> <code>#98c1d9</code> <code>#e0fbfc</code> <code>#ee6c4d</code> <code>#293241</code></p>
+<h2 id="dora">dora</h2>
+<p><em>French photographer, painter, and poet</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#52777A;border-radius:4px;margin-right:2px" title="#52777A"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#542437;border-radius:4px;margin-right:2px" title="#542437"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C02942;border-radius:4px;margin-right:2px" title="#C02942"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#D95B43;border-radius:4px;margin-right:2px" title="#D95B43"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#ECD078;border-radius:4px;margin-right:2px" title="#ECD078"></span></p>
+
+<p><code>#52777A</code> <code>#542437</code> <code>#C02942</code> <code>#D95B43</code> <code>#ECD078</code></p>
+<h2 id="ploen">ploen</h2>
+<p><em>A beautiful village in Northern Germany</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#3F5671;border-radius:4px;margin-right:2px" title="#3F5671"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#83A1C3;border-radius:4px;margin-right:2px" title="#83A1C3"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#CEB5C8;border-radius:4px;margin-right:2px" title="#CEB5C8"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FAC898;border-radius:4px;margin-right:2px" title="#FAC898"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#B17776;border-radius:4px;margin-right:2px" title="#B17776"></span></p>
+
+<p><code>#3F5671</code> <code>#83A1C3</code> <code>#CEB5C8</code> <code>#FAC898</code> <code>#B17776</code></p>
+<h2 id="olga">olga</h2>
+<p><em>Olga Khokhlova was a Russian ballet dancer</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#c9e3c2;border-radius:4px;margin-right:2px" title="#c9e3c2"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#8bc8cb;border-radius:4px;margin-right:2px" title="#8bc8cb"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#eccd80;border-radius:4px;margin-right:2px" title="#eccd80"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f5ab70;border-radius:4px;margin-right:2px" title="#f5ab70"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9c87a1;border-radius:4px;margin-right:2px" title="#9c87a1"></span></p>
+
+<p><code>#c9e3c2</code> <code>#8bc8cb</code> <code>#eccd80</code> <code>#f5ab70</code> <code>#9c87a1</code></p>
+<h2 id="mterese">mterese</h2>
+<p><em>Marie-Therese Walter was a French model and mother of Maya</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#f7ddaa;border-radius:4px;margin-right:2px" title="#f7ddaa"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#fac3ad;border-radius:4px;margin-right:2px" title="#fac3ad"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f897a1;border-radius:4px;margin-right:2px" title="#f897a1"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9298BA;border-radius:4px;margin-right:2px" title="#9298BA"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9cbeed;border-radius:4px;margin-right:2px" title="#9cbeed"></span></p>
+
+<p><code>#f7ddaa</code> <code>#fac3ad</code> <code>#f897a1</code> <code>#9298BA</code> <code>#9cbeed</code></p>
+<h2 id="gaby">gaby</h2>
+<p><em>Gabrielle Depeyre Lespinasse was a French dancer</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#fceaab;border-radius:4px;margin-right:2px" title="#fceaab"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f1a890;border-radius:4px;margin-right:2px" title="#f1a890"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#a8c4cc;border-radius:4px;margin-right:2px" title="#a8c4cc"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#82A0C2;border-radius:4px;margin-right:2px" title="#82A0C2"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#85496F;border-radius:4px;margin-right:2px" title="#85496F"></span></p>
+
+<p><code>#fceaab</code> <code>#f1a890</code> <code>#a8c4cc</code> <code>#82A0C2</code> <code>#85496F</code></p>
+<h2 id="franscoise">franscoise</h2>
+<p><em>Francoise Gilot was a significant French painter</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#5980B1;border-radius:4px;margin-right:2px" title="#5980B1"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#b96a8d;border-radius:4px;margin-right:2px" title="#b96a8d"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#A55062;border-radius:4px;margin-right:2px" title="#A55062"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E05256;border-radius:4px;margin-right:2px" title="#E05256"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E9A986;border-radius:4px;margin-right:2px" title="#E9A986"></span></p>
+
+<p><code>#5980B1</code> <code>#b96a8d</code> <code>#A55062</code> <code>#E05256</code> <code>#E9A986</code></p>
+<h2 id="fernande">fernande</h2>
+<p><em>Fernande was a French model and artist</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#ff7676;border-radius:4px;margin-right:2px" title="#ff7676"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#F9D662;border-radius:4px;margin-right:2px" title="#F9D662"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#7cab7d;border-radius:4px;margin-right:2px" title="#7cab7d"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#75B7D1;border-radius:4px;margin-right:2px" title="#75B7D1"></span></p>
+
+<p><code>#ff7676</code> <code>#F9D662</code> <code>#7cab7d</code> <code>#75B7D1</code></p>
+<h2 id="sylvie">sylvie</h2>
+<p><em>Sylvette David is a French artist and model</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#E8B961;border-radius:4px;margin-right:2px" title="#E8B961"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E88170;border-radius:4px;margin-right:2px" title="#E88170"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C6BDE8;border-radius:4px;margin-right:2px" title="#C6BDE8"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#5DB7C4;border-radius:4px;margin-right:2px" title="#5DB7C4"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FD95BC;border-radius:4px;margin-right:2px" title="#FD95BC"></span></p>
+
+<p><code>#E8B961</code> <code>#E88170</code> <code>#C6BDE8</code> <code>#5DB7C4</code> <code>#FD95BC</code></p>
+<h2 id="expevo">expevo</h2>
+<p><em>A palette that is often being used by biologists</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#FC4E07;border-radius:4px;margin-right:2px" title="#FC4E07"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E7B800;border-radius:4px;margin-right:2px" title="#E7B800"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#00AFBB;border-radius:4px;margin-right:2px" title="#00AFBB"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#8B4769;border-radius:4px;margin-right:2px" title="#8B4769"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#1d457f;border-radius:4px;margin-right:2px" title="#1d457f"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#808080;border-radius:4px;margin-right:2px" title="#808080"></span></p>
+
+<p><code>#FC4E07</code> <code>#E7B800</code> <code>#00AFBB</code> <code>#8B4769</code> <code>#1d457f</code> <code>#808080</code></p>
+<h2 id="minou">minou</h2>
+<p><em>Minou was Picasso's favorite cat</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#00798c;border-radius:4px;margin-right:2px" title="#00798c"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#d1495b;border-radius:4px;margin-right:2px" title="#d1495b"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#edae49;border-radius:4px;margin-right:2px" title="#edae49"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#66a182;border-radius:4px;margin-right:2px" title="#66a182"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#2e4057;border-radius:4px;margin-right:2px" title="#2e4057"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#8d96a3;border-radius:4px;margin-right:2px" title="#8d96a3"></span></p>
+
+<p><code>#00798c</code> <code>#d1495b</code> <code>#edae49</code> <code>#66a182</code> <code>#2e4057</code> <code>#8d96a3</code></p>
+<h2 id="kiss">kiss</h2>
+<p><em>Inspired by The Kiss Picasso 1925</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#FF7C7E;border-radius:4px;margin-right:2px" title="#FF7C7E"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FEC300;border-radius:4px;margin-right:2px" title="#FEC300"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9E3F71;border-radius:4px;margin-right:2px" title="#9E3F71"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#31BCBA;border-radius:4px;margin-right:2px" title="#31BCBA"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E20035;border-radius:4px;margin-right:2px" title="#E20035"></span></p>
+
+<p><code>#FF7C7E</code> <code>#FEC300</code> <code>#9E3F71</code> <code>#31BCBA</code> <code>#E20035</code></p>
+<h2 id="hat">hat</h2>
+<p><em>Inspired by Woman in Hat Picasso 1937</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#efb306;border-radius:4px;margin-right:2px" title="#efb306"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#eb990c;border-radius:4px;margin-right:2px" title="#eb990c"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#e8351e;border-radius:4px;margin-right:2px" title="#e8351e"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#cd023d;border-radius:4px;margin-right:2px" title="#cd023d"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#852f88;border-radius:4px;margin-right:2px" title="#852f88"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#4e54ac;border-radius:4px;margin-right:2px" title="#4e54ac"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#0f8096;border-radius:4px;margin-right:2px" title="#0f8096"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#7db954;border-radius:4px;margin-right:2px" title="#7db954"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#17a769;border-radius:4px;margin-right:2px" title="#17a769"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#000000;border-radius:4px;margin-right:2px" title="#000000"></span></p>
+
+<p><code>#efb306</code> <code>#eb990c</code> <code>#e8351e</code> <code>#cd023d</code> <code>#852f88</code> <code>#4e54ac</code> <code>#0f8096</code> <code>#7db954</code> <code>#17a769</code> <code>#000000</code></p>
+<h2 id="reading">reading</h2>
+<p><em>Inspired by Two Girls Reading Picasso 1934</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#EFBC68;border-radius:4px;margin-right:2px" title="#EFBC68"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#919F89;border-radius:4px;margin-right:2px" title="#919F89"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EDBDAE;border-radius:4px;margin-right:2px" title="#EDBDAE"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#57717C;border-radius:4px;margin-right:2px" title="#57717C"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#5F97A4;border-radius:4px;margin-right:2px" title="#5F97A4"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#CAEAC8;border-radius:4px;margin-right:2px" title="#CAEAC8"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#95A1AE;border-radius:4px;margin-right:2px" title="#95A1AE"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C8CFD6;border-radius:4px;margin-right:2px" title="#C8CFD6"></span></p>
+
+<p><code>#EFBC68</code> <code>#919F89</code> <code>#EDBDAE</code> <code>#57717C</code> <code>#5F97A4</code> <code>#CAEAC8</code> <code>#95A1AE</code> <code>#C8CFD6</code></p>
+<h2 id="alger">alger</h2>
+<p><em>Inspired by Les femmes d'Alger Picasso 1955</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#000000;border-radius:4px;margin-right:2px" title="#000000"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#1A5B5B;border-radius:4px;margin-right:2px" title="#1A5B5B"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#ACC8BE;border-radius:4px;margin-right:2px" title="#ACC8BE"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#F4AB5C;border-radius:4px;margin-right:2px" title="#F4AB5C"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#D1422F;border-radius:4px;margin-right:2px" title="#D1422F"></span></p>
+
+<p><code>#000000</code> <code>#1A5B5B</code> <code>#ACC8BE</code> <code>#F4AB5C</code> <code>#D1422F</code></p>
+<h2 id="trio1">trio1</h2>
+<p><em>A discrete color palette to visualize 3 variables</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#0E7175;border-radius:4px;margin-right:2px" title="#0E7175"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FD7901;border-radius:4px;margin-right:2px" title="#FD7901"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C35BCA;border-radius:4px;margin-right:2px" title="#C35BCA"></span></p>
+
+<p><code>#0E7175</code> <code>#FD7901</code> <code>#C35BCA</code></p>
+<h2 id="trio2">trio2</h2>
+<p><em>A discrete color palette to visualize 3 variables</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#89973D;border-radius:4px;margin-right:2px" title="#89973D"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E8B92F;border-radius:4px;margin-right:2px" title="#E8B92F"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#A45E41;border-radius:4px;margin-right:2px" title="#A45E41"></span></p>
+
+<p><code>#89973D</code> <code>#E8B92F</code> <code>#A45E41</code></p>
+<h2 id="trio3">trio3</h2>
+<p><em>A discrete color palette to visualize 3 variables</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#E69F00;border-radius:4px;margin-right:2px" title="#E69F00"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#56B4E9;border-radius:4px;margin-right:2px" title="#56B4E9"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#009E73;border-radius:4px;margin-right:2px" title="#009E73"></span></p>
+
+<p><code>#E69F00</code> <code>#56B4E9</code> <code>#009E73</code></p>
+<h2 id="trio4">trio4</h2>
+<p><em>A discrete color palette to visualize 3 variables</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#94475E;border-radius:4px;margin-right:2px" title="#94475E"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#364C54;border-radius:4px;margin-right:2px" title="#364C54"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E5A11F;border-radius:4px;margin-right:2px" title="#E5A11F"></span></p>
+
+<p><code>#94475E</code> <code>#364C54</code> <code>#E5A11F</code></p>
+<h2 id="heatmap0">heatmap0</h2>
+<p><em>A diverging color palette suitable for heatmaps</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#001219;border-radius:4px;margin-right:2px" title="#001219"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#005F73;border-radius:4px;margin-right:2px" title="#005F73"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#0A9396;border-radius:4px;margin-right:2px" title="#0A9396"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#94D2BD;border-radius:4px;margin-right:2px" title="#94D2BD"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E9D8A6;border-radius:4px;margin-right:2px" title="#E9D8A6"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EE9B00;border-radius:4px;margin-right:2px" title="#EE9B00"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#CA6702;border-radius:4px;margin-right:2px" title="#CA6702"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#AE2012;border-radius:4px;margin-right:2px" title="#AE2012"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9B2226;border-radius:4px;margin-right:2px" title="#9B2226"></span></p>
+
+<p><code>#001219</code> <code>#005F73</code> <code>#0A9396</code> <code>#94D2BD</code> <code>#E9D8A6</code> <code>#EE9B00</code> <code>#CA6702</code> <code>#AE2012</code> <code>#9B2226</code></p>
+<h2 id="pantone23">pantone23</h2>
+<p><em>Soft Chaos was released by Pantone in Summer 23</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#7A92A5;border-radius:4px;margin-right:2px" title="#7A92A5"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#1F2C43;border-radius:4px;margin-right:2px" title="#1F2C43"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FFB000;border-radius:4px;margin-right:2px" title="#FFB000"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#842c48;border-radius:4px;margin-right:2px" title="#842c48"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#46483d;border-radius:4px;margin-right:2px" title="#46483d"></span></p>
+
+<p><code>#7A92A5</code> <code>#1F2C43</code> <code>#FFB000</code> <code>#842c48</code> <code>#46483d</code></p>
+<h2 id="remains">remains</h2>
+<p><em>Inspired by The Remains of the Day by Kazuo Ishiguro (Booker Prize 1989)</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#69326E;border-radius:4px;margin-right:2px" title="#69326E"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EEEDC0;border-radius:4px;margin-right:2px" title="#EEEDC0"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FF6D1F;border-radius:4px;margin-right:2px" title="#FF6D1F"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EED455;border-radius:4px;margin-right:2px" title="#EED455"></span></p>
+
+<p><code>#69326E</code> <code>#EEEDC0</code> <code>#FF6D1F</code> <code>#EED455</code></p>
+<h2 id="midnight">midnight</h2>
+<p><em>Inspired by Midnight's Children by Salman Rushdie (Booker Prize 1981)</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#16232A;border-radius:4px;margin-right:2px" title="#16232A"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FF5B04;border-radius:4px;margin-right:2px" title="#FF5B04"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#075056;border-radius:4px;margin-right:2px" title="#075056"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E4EEF0;border-radius:4px;margin-right:2px" title="#E4EEF0"></span></p>
+
+<p><code>#16232A</code> <code>#FF5B04</code> <code>#075056</code> <code>#E4EEF0</code></p>
+<h2 id="lincoln">lincoln</h2>
+<p><em>Inspired by Lincoln in the Bardo by George Saunders (Booker Prize 2017)</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#EEE9DF;border-radius:4px;margin-right:2px" title="#EEE9DF"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C9C1B1;border-radius:4px;margin-right:2px" title="#C9C1B1"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#2C3B4D;border-radius:4px;margin-right:2px" title="#2C3B4D"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FFB162;border-radius:4px;margin-right:2px" title="#FFB162"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#A35139;border-radius:4px;margin-right:2px" title="#A35139"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#1B2632;border-radius:4px;margin-right:2px" title="#1B2632"></span></p>
+
+<p><code>#EEE9DF</code> <code>#C9C1B1</code> <code>#2C3B4D</code> <code>#FFB162</code> <code>#A35139</code> <code>#1B2632</code></p>
+<h2 id="luminaries">luminaries</h2>
+<p><em>Inspired by The Luminaries by Eleanor Catton (Booker Prize 2013)</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#FF5B04;border-radius:4px;margin-right:2px" title="#FF5B04"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#075056;border-radius:4px;margin-right:2px" title="#075056"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#233038;border-radius:4px;margin-right:2px" title="#233038"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FDF6E3;border-radius:4px;margin-right:2px" title="#FDF6E3"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#F4D47C;border-radius:4px;margin-right:2px" title="#F4D47C"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#D3DBDD;border-radius:4px;margin-right:2px" title="#D3DBDD"></span></p>
+
+<p><code>#FF5B04</code> <code>#075056</code> <code>#233038</code> <code>#FDF6E3</code> <code>#F4D47C</code> <code>#D3DBDD</code></p>
+<h2 id="seafarer">seafarer</h2>
+<p><em>Inspired by The Old Man and the Sea theme - maritime literary palette</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#013D5A;border-radius:4px;margin-right:2px" title="#013D5A"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#FCF3E3;border-radius:4px;margin-right:2px" title="#FCF3E3"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#BDD3CE;border-radius:4px;margin-right:2px" title="#BDD3CE"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#708C69;border-radius:4px;margin-right:2px" title="#708C69"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#E4A25B;border-radius:4px;margin-right:2px" title="#E4A25B"></span></p>
+
+<p><code>#013D5A</code> <code>#FCF3E3</code> <code>#BDD3CE</code> <code>#708C69</code> <code>#E4A25B</code></p>
+<h2 id="shuggie">shuggie</h2>
+<p><em>Inspired by Shuggie Bain by Douglas Stuart (Booker Prize 2020)</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#5B5F8D;border-radius:4px;margin-right:2px" title="#5B5F8D"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9BB29E;border-radius:4px;margin-right:2px" title="#9BB29E"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#DA6B51;border-radius:4px;margin-right:2px" title="#DA6B51"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#F1DCBA;border-radius:4px;margin-right:2px" title="#F1DCBA"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#484149;border-radius:4px;margin-right:2px" title="#484149"></span></p>
+
+<p><code>#5B5F8D</code> <code>#9BB29E</code> <code>#DA6B51</code> <code>#F1DCBA</code> <code>#484149</code></p>
+<h2 id="heatmap1">heatmap1</h2>
+<p><em>Blue and Red diverging palette 7 - ideal for heatmaps and expression data</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#4d7799;border-radius:4px;margin-right:2px" title="#4d7799"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#7fa4c4;border-radius:4px;margin-right:2px" title="#7fa4c4"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#c5c8d4;border-radius:4px;margin-right:2px" title="#c5c8d4"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#d48e95;border-radius:4px;margin-right:2px" title="#d48e95"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#b5515b;border-radius:4px;margin-right:2px" title="#b5515b"></span></p>
+
+<p><code>#4d7799</code> <code>#7fa4c4</code> <code>#c5c8d4</code> <code>#d48e95</code> <code>#b5515b</code></p>
+<h2 id="heatmap2">heatmap2</h2>
+<p><em>Blue and Red diverging palette 8 - classic diverging scheme</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#ca0020;border-radius:4px;margin-right:2px" title="#ca0020"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f4a582;border-radius:4px;margin-right:2px" title="#f4a582"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#f7f7f7;border-radius:4px;margin-right:2px" title="#f7f7f7"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#92c5de;border-radius:4px;margin-right:2px" title="#92c5de"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#0571b0;border-radius:4px;margin-right:2px" title="#0571b0"></span></p>
+
+<p><code>#ca0020</code> <code>#f4a582</code> <code>#f7f7f7</code> <code>#92c5de</code> <code>#0571b0</code></p>
+<h2 id="heatmap3">heatmap3</h2>
+<p><em>Blue and Red diverging palette 9 - warm-cool diverging palette</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#d7191c;border-radius:4px;margin-right:2px" title="#d7191c"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#fdae61;border-radius:4px;margin-right:2px" title="#fdae61"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#ffffbf;border-radius:4px;margin-right:2px" title="#ffffbf"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#abd9e9;border-radius:4px;margin-right:2px" title="#abd9e9"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#2c7bb6;border-radius:4px;margin-right:2px" title="#2c7bb6"></span></p>
+
+<p><code>#d7191c</code> <code>#fdae61</code> <code>#ffffbf</code> <code>#abd9e9</code> <code>#2c7bb6</code></p>
+<h2 id="casa_natal">casa_natal</h2>
+<p><em>Casa Natal on the Plaza de la Merced, the birthplace of Picasso</em></p>
+<p><span style="display:inline-block;width:2.2em;height:1.4em;background:#245E55;border-radius:4px;margin-right:2px" title="#245E55"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#ED773C;border-radius:4px;margin-right:2px" title="#ED773C"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#808BC5;border-radius:4px;margin-right:2px" title="#808BC5"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#C63F3E;border-radius:4px;margin-right:2px" title="#C63F3E"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EAC119;border-radius:4px;margin-right:2px" title="#EAC119"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EAA7C7;border-radius:4px;margin-right:2px" title="#EAA7C7"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#9ED6DF;border-radius:4px;margin-right:2px" title="#9ED6DF"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#1D1D1B;border-radius:4px;margin-right:2px" title="#1D1D1B"></span><span style="display:inline-block;width:2.2em;height:1.4em;background:#EAE4DA;border-radius:4px;margin-right:2px" title="#EAE4DA"></span></p>
+
+<p><code>#245E55</code> <code>#ED773C</code> <code>#808BC5</code> <code>#C63F3E</code> <code>#EAC119</code> <code>#EAA7C7</code> <code>#9ED6DF</code> <code>#1D1D1B</code> <code>#EAE4DA</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
