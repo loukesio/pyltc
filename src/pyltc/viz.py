@@ -1,4 +1,4 @@
-"""Matplotlib renderings of the palettes: swatch bars, the ltc bird,
+"""Matplotlib renderings of the palettes: swatch bars,
 color-vision-deficiency previews, and the all-palettes overview."""
 
 from ._data import PALETTES
@@ -40,41 +40,6 @@ def swatch_plot(palette, labels=True, ax=None):
 
     ax.set_xlim(0, n)
     ax.set_ylim(0, 1)
-    ax.axis("off")
-    _title(ax, palette)
-    return ax
-
-
-def bird_plot(palette, ax=None):
-    """The palette as a bird drawing, ported polygon-for-polygon from the
-    R package's bird() function. Needs at least 5 colors."""
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Polygon, Rectangle
-
-    if len(palette) < 5:
-        raise ValueError(
-            f"Bird visualization requires at least 5 colors. "
-            f"Current palette has {len(palette)} colors."
-        )
-
-    if ax is None:
-        _, ax = plt.subplots(figsize=(4, 6))
-
-    body = Rectangle((0, -5), 5, 17, facecolor=palette[0], edgecolor="none")
-    shape1 = [(2, 0), (3, 2), (3, 8), (2, 10)]                       # wing
-    shape2 = [(2, 1), (2.5, 3), (2.5, -2), (2, -4)]                  # tail
-    shape3 = [(3, 8), (3.22, 8), (3, 7.33)]                          # beak
-    shape4 = [(1.99, 5), (2.5, 6.5), (3.01, 5), (3.01, 2), (2, -0.01), (2, 1)]
-
-    ax.add_patch(body)
-    ax.add_patch(Polygon(shape1, closed=True, facecolor=palette[1]))
-    ax.add_patch(Polygon(shape3, closed=True, facecolor=palette[2]))
-    ax.add_patch(Polygon(shape4, closed=True, facecolor=palette[3]))
-    ax.add_patch(Polygon(shape2, closed=True, facecolor=palette[4]))
-
-    ax.set_xlim(0, 5)
-    ax.set_ylim(-5, 12)
-    ax.set_aspect("auto")
     ax.axis("off")
     _title(ax, palette)
     return ax

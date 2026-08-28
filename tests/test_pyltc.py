@@ -186,15 +186,9 @@ def test_to_cmap_continuous_and_listed():
 def test_plots_render():
     pal = ltc("paloma")
     pal.plot()
-    pal.bird()
     pal.plot_cvd()
     show_all()
     plt.close("all")
-
-
-def test_bird_needs_five_colors():
-    with pytest.raises(ValueError, match="at least 5 colors"):
-        ltc("trio1").bird()
 
 
 # --------------------------------------------------------------------- info

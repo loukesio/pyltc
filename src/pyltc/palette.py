@@ -195,11 +195,6 @@ class Palette(Sequence):
         from . import viz
         return viz.swatch_plot(self, labels=labels, ax=ax)
 
-    def bird(self, ax=None):
-        """Show the palette as the ltc bird drawing (needs >= 5 colors)."""
-        from . import viz
-        return viz.bird_plot(self, ax=ax)
-
     def plot_cvd(self, severity=1.0, labels=True):
         """Preview the palette under the three main color vision
         deficiencies, one row of swatches per vision type."""

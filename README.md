@@ -103,18 +103,14 @@ plt.colorbar()
 #### Every palette has a story
 
 ```python
-ltc("minou").plot()   # swatches + backstory
-ltc("pantone23").bird()   # or as the ltc bird 🐦
+ltc("alger").plot()   # swatches + backstory
 
 import pyltc
 pyltc.info("minou")
 #> {'palette_name': 'minou', 'bio': "Minou was Picasso's favorite cat", 'n_colors': 6}
 ```
 
-<p float="left">
-  <img src="ReadMEFigures/alger.png" width=54%>
-  <img src="ReadMEFigures/pantone_bird.png" width=31%>
-</p>
+<img src="ReadMEFigures/alger.png" width=520>
 
 <br>
 

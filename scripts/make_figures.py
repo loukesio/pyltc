@@ -19,7 +19,7 @@ OUT.mkdir(exist_ok=True)
 
 
 def save(name, fig=None, **kw):
-    (fig or plt.gcf()).savefig(OUT / name, dpi=150, bbox_inches="tight",
+    (fig or plt.gcf()).savefig(OUT / name, dpi=220, bbox_inches="tight",
                                facecolor="white", **kw)
     plt.close("all")
     print("wrote", OUT / name)
@@ -32,10 +32,6 @@ save("all_palettes.png", ax.figure)
 # ---- single palette swatch -------------------------------------------------
 ltc("alger").plot()
 save("alger.png")
-
-# ---- the bird --------------------------------------------------------------
-ltc("pantone23").bird()
-save("pantone_bird.png")
 
 # ---- adjust showcase -------------------------------------------------------
 maya = ltc("maya")
@@ -147,32 +143,41 @@ save("circular_barplot.png", fig)
 
 # ---- animated gif cycling through every palette ----------------------------
 from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.patches import FancyBboxPatch
 from pyltc import palettes, info
+from pyltc._colorops import relative_luminance
 
 MAX_N = max(len(c) for c in palettes.values())
-fig, ax = plt.subplots(figsize=(7.2, 2.1))
+fig, ax = plt.subplots(figsize=(8.4, 2.5))
+fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
 
 
 def draw(name):
-    from matplotlib.patches import Rectangle
-
     ax.clear()
     colors = palettes[name]
     off = (MAX_N - len(colors)) / 2
     for i, color in enumerate(colors):
-        ax.add_patch(Rectangle((off + i + 0.03, 0.30), 0.94, 0.58,
-                               facecolor=color, edgecolor="white", linewidth=2))
-    ax.text(MAX_N / 2, 1.12, name, ha="center", va="center",
-            fontsize=14, style="italic")
-    ax.text(MAX_N / 2, 0.14, info(name)["bio"], ha="center", va="center",
-            fontsize=8.5, color="#6B6B6B")
+        ax.add_patch(FancyBboxPatch(
+            (off + i + 0.10, 0.30), 0.80, 0.56,
+            boxstyle="round,pad=0.02,rounding_size=0.07",
+            facecolor=color, edgecolor="none",
+        ))
+        txt = "#1A1A1A" if relative_luminance(color) > 150 else "#FFFFFF"
+        ax.text(off + i + 0.5, 0.58, color.upper(), ha="center", va="center",
+                fontsize=6.5, color=txt, family="monospace", rotation=90)
+    ax.text(MAX_N / 2, 1.13, name, ha="center", va="center",
+            fontsize=17, style="italic", fontweight="bold", color="#1A1A1A")
+    ax.text(MAX_N / 2, 0.13, info(name)["bio"], ha="center", va="center",
+            fontsize=10, color="#6B6B6B")
+    ax.text(MAX_N - 0.02, -0.06, "pyltc", ha="right", va="bottom",
+            fontsize=8, color="#B8B8B8", family="monospace")
     ax.set_xlim(0, MAX_N)
-    ax.set_ylim(0, 1.3)
+    ax.set_ylim(-0.08, 1.3)
     ax.axis("off")
 
 
-anim = FuncAnimation(fig, draw, frames=list(palettes), interval=900)
-anim.save(OUT / "pyltc.gif", writer=PillowWriter(fps=1.2), dpi=110,
+anim = FuncAnimation(fig, draw, frames=list(palettes), interval=1400)
+anim.save(OUT / "pyltc.gif", writer=PillowWriter(fps=1 / 1.4), dpi=200,
           savefig_kwargs={"facecolor": "white"})
 plt.close("all")
 print("wrote", OUT / "pyltc.gif")
